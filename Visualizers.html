@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vsualizers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 0 12px 32px rgba(6,182,212,0.13), 0 1.5px 12px rgba(45,212,191,0.06);
+        }
+        .dark .glass {
+            background: rgba(21, 28, 35, 0.82);
+            box-shadow: 0 12px 32px rgba(20,184,166,0.17), 0 1.5px 12px rgba(34,197,94,0.08);
+        }
+        .frost-border {
+            border: 4px solid rgba(255,255,255,0.95);
+        }
+        .dark .frost-border {
+            border: 4px solid rgba(31, 41, 55, 0.7);
+        }
+        .avatar-glow {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            z-index: -1;
+            pointer-events: none;
+            background: conic-gradient(
+                from 90deg at 58% 50%,
+                #06b6d4 0deg,
+                #14b8a6 45deg,
+                #a5f3fc 180deg,
+                #0f766e 270deg,
+                #06b6d4 360deg
+            );
+            opacity: 0.22;
+            filter: blur(16px);
+            animation: glow-spin2 5s linear infinite;
+        }
+        @keyframes glow-spin2 {
+            to {transform: rotate(360deg);}
+        }
+        .skill-chip {
+            border: 2px solid #06b6d4;
+            background: rgba(6,182,212,0.09);
+            color: #164e63;
+            padding: 0.35em 1.05em;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.98em;
+            margin-bottom: 0.3em;
+            margin-right: 0.4em;
+            display: inline-block;
+            transition: border 0.2s, background 0.2s, color 0.2s, transform .18s;
+        }
+        .skill-chip:hover {
+            border: 2.5px solid #22d3ee;
+            background: #a5f3fc;
+            color: #075985;
+            transform: scale(1.07);
+        }
+        .dark .skill-chip {
+            border: 2px solid #14b8a6;
+            background: rgba(13,148,136,0.13);
+            color: #a7f3d0;
+        }
+        .dark .skill-chip:hover {
+            border: 2.5px solid #34d399;
+            background: #115e59;
+            color: #6ee7b7;
+        }
+        .back-link { transition: all 0.2s; }
+        .back-link:hover { transform: translateX(-6px) scale(1.07); }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#06b6d4',
+                        'primary-dark': '#0d9488'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-100 via-cyan-300 to-blue-50 dark:from-gray-900 dark:via-teal-900 dark:to-gray-900 text-gray-900 dark:text-gray-100 font-inter transition-colors duration-500">
+
+    <main class="w-full py-12">
+        <header class="w-full max-w-4xl mx-auto mb-2 px-4 flex justify-between items-center sticky top-0 z-30 bg-transparent">
+            <a href="index.html" class="back-link flex items-center gap-2 text-lg font-bold text-cyan-600 dark:text-teal-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Back To Main
+            </a>
+        </header>
+        
+
+
+<section class="card">
+  <h2 class="text-xl font-bold">Interactive Visualizers</h2>
+  <p class="small">Use the controls below to interact with the data structures.</p>
+
+  <div class="mt-4">
+    <h3 class="font-semibold">Stack (LIFO)</h3>
+    <div class="flex gap-2 mt-2">
+      <input id="stack-input" class="border rounded px-2 py-1" placeholder="value">
+      <button onclick="stackPush()" class="px-3 py-1 bg-teal-500 text-white rounded">Push</button>
+      <button onclick="stackPop()" class="px-3 py-1 bg-rose-500 text-white rounded">Pop</button>
+      <button onclick="stackClear()" class="px-3 py-1 bg-gray-300 rounded">Clear</button>
+    </div>
+    <div id="stack-box" class="visualizer-box mt-3"></div>
+  </div>
+
+  <div class="mt-6">
+    <h3 class="font-semibold">Queue (FIFO)</h3>
+    <div class="flex gap-2 mt-2">
+      <input id="queue-input" class="border rounded px-2 py-1" placeholder="value">
+      <button onclick="queueEnq()" class="px-3 py-1 bg-teal-500 text-white rounded">Enqueue</button>
+      <button onclick="queueDeq()" class="px-3 py-1 bg-rose-500 text-white rounded">Dequeue</button>
+      <button onclick="queueClear()" class="px-3 py-1 bg-gray-300 rounded">Clear</button>
+    </div>
+    <div id="queue-box" class="visualizer-box mt-3"></div>
+  </div>
+
+  <div class="mt-6">
+    <h3 class="font-semibold">Binary Search Tree</h3>
+    <div class="flex gap-2 mt-2">
+      <input id="tree-input" class="border rounded px-2 py-1" placeholder="numeric value">
+      <button onclick="treeInsert()" class="px-3 py-1 bg-teal-500 text-white rounded">Insert</button>
+      <button onclick="showTraversal('in')" class="px-3 py-1 bg-indigo-500 text-white rounded">Inorder</button>
+      <button onclick="showTraversal('pre')" class="px-3 py-1 bg-indigo-500 text-white rounded">Preorder</button>
+      <button onclick="showTraversal('post')" class="px-3 py-1 bg-indigo-500 text-white rounded">Postorder</button>
+      <button onclick="treeClear()" class="px-3 py-1 bg-gray-300 rounded">Clear</button>
+    </div>
+    <div id="tree-box" class="visualizer-box mt-3" style="min-height:90px"></div>
+  </div>
+</section>
+
+<script>
+// Stack visualizer
+let stack = [];
+function stackPush(){
+  const v = document.getElementById('stack-input').value;
+  if(!v) return alert('Enter a value');
+  stack.push(v);
+  renderStack();
+  document.getElementById('stack-input').value='';
+}
+function stackPop(){
+  if(stack.length===0) return alert('Stack is empty');
+  stack.pop();
+  renderStack();
+}
+function stackClear(){stack=[]; renderStack();}
+function renderStack(){
+  const box = document.getElementById('stack-box'); box.innerHTML='';
+  for(let i=stack.length-1;i>=0;i--){
+    const el = document.createElement('div'); el.className='stack-item'; el.textContent=stack[i]; box.appendChild(el);
+  }
+}
+
+// Queue visualizer
+let queue = [];
+function queueEnq(){
+  const v = document.getElementById('queue-input').value;
+  if(!v) return alert('Enter a value');
+  queue.push(v); renderQueue(); document.getElementById('queue-input').value='';
+}
+function queueDeq(){
+  if(queue.length===0) return alert('Queue is empty');
+  queue.shift(); renderQueue();
+}
+function queueClear(){ queue=[]; renderQueue(); }
+function renderQueue(){
+  const box=document.getElementById('queue-box'); box.innerHTML='';
+  for(let i=0;i<queue.length;i++){ const el=document.createElement('div'); el.className='queue-item'; el.textContent=queue[i]; box.appendChild(el); }
+}
+
+// Simple Binary Search Tree visualizer (numeric)
+class Node {
+  constructor(val){ this.val=val; this.left=null; this.right=null; }
+}
+let treeRoot = null;
+function insertNode(node, val){
+  if(node==null) return new Node(val);
+  if(val < node.val) node.left = insertNode(node.left, val);
+  else node.right = insertNode(node.right, val);
+  return node;
+}
+function treeInsert(){
+  const raw = document.getElementById('tree-input').value;
+  if(!raw) return alert('Enter a numeric value');
+  const v = Number(raw);
+  if(isNaN(v)) return alert('Please enter a number');
+  treeRoot = insertNode(treeRoot, v);
+  renderTree();
+  document.getElementById('tree-input').value='';
+}
+function treeClear(){ treeRoot=null; renderTree(); }
+
+function renderTree(){
+  const box=document.getElementById('tree-box'); box.innerHTML='';
+  // show simple pre-order layout (flat)
+  function traverse(n){
+    if(!n) return;
+    const el=document.createElement('div'); el.className='tree-node'; el.textContent=n.val; box.appendChild(el);
+    traverse(n.left); traverse(n.right);
+  }
+  traverse(treeRoot);
+}
+
+function inorder(n, out){ if(!n) return; inorder(n.left,out); out.push(n.val); inorder(n.right,out); }
+function preorder(n,out){ if(!n) return; out.push(n.val); preorder(n.left,out); preorder(n.right,out); }
+function postorder(n,out){ if(!n) return; postorder(n.left,out); postorder(n.right,out); out.push(n.val); }
+
+function showTraversal(type){
+  if(!treeRoot) return alert('Tree is empty');
+  const out=[];
+  if(type==='in') inorder(treeRoot,out);
+  if(type==='pre') preorder(treeRoot,out);
+  if(type==='post') postorder(treeRoot,out);
+  alert(type.toUpperCase() + ' traversal:\\n' + out.join(', '));
+}
+</script>
+
+
+
+
+ <!-- Data Structures Section -->
+    <section id="datastructures" class="p-6">
+        <h2 class="text-2xl font-bold mb-4">Data Structures Implementations</h2>
+
+        <!-- Array -->
+        <div class="mb-6 bg-white p-4 rounded shadow">
+            <h3 class="font-semibold text-xl mb-2">Array</h3>
+            <pre class="bg-gray-100 p-2 rounded overflow-auto">
+<span class="font-bold">// C++ Array Example</span>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[5] = {1,2,3,4,5};
+    for(int i=0;i&lt;5;i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}
+            </pre>
+        </div>
+
+        <!-- Stack -->
+        <div class="mb-6 bg-white p-4 rounded shadow">
+            <h3 class="font-semibold text-xl mb-2">Stack (Infix to Postfix)</h3>
+            <pre class="bg-gray-100 p-2 rounded overflow-auto">
+<span class="font-bold">// Python Stack Example</span>
+stack = []
+def push(val):
+    stack.append(val)
+def pop():
+    if stack:
+        return stack.pop()
+push(10)
+push(20)
+print(pop())
+            </pre>
+        </div>
+
+        <!-- Queue -->
+        <div class="mb-6 bg-white p-4 rounded shadow">
+            <h3 class="font-semibold text-xl mb-2">Queue</h3>
+            <pre class="bg-gray-100 p-2 rounded overflow-auto">
+<span class="font-bold">// Python Queue Example</span>
+from collections import deque
+queue = deque()
+queue.append(1)
+queue.append(2)
+print(queue.popleft())
+            </pre>
+        </div>
+
+        <!-- Trees -->
+        <div class="mb-6 bg-white p-4 rounded shadow">
+            <h3 class="font-semibold text-xl mb-2">Tree Traversals</h3>
+            <pre class="bg-gray-100 p-2 rounded overflow-auto">
+<span class="font-bold">// Python Binary Tree Example</span>
+class Node:
+    def __init__(self, data):
+        self.left = None
+        self.right = None
+        self.data = data
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+inorder(root)
+            </pre>
+        </div>
+    </section>
+
+   
+
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Array Visualizer</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #f5f5f5;
+    }
+    h1 {
+        text-align: center;
+    }
+    #controls {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    input, button {
+        padding: 8px 12px;
+        margin: 4px;
+        font-size: 16px;
+    }
+    #arrayContainer {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+        height: 300px;
+        margin-top: 40px;
+    }
+    .bar {
+        width: 40px;
+        background: steelblue;
+        color: white;
+        text-align: center;
+        border-radius: 4px 4px 0 0;
+        transition: height 0.3s ease;
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-start;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<h1>Array Visualizer</h1>
+
+<div id="controls">
+    <input id="valueInput" type="number" placeholder="Value" />
+    <button onclick="addValue()">Add</button>
+
+    <input id="updateIndexInput" type="number" placeholder="Index" style="width:80px;">
+    <input id="updateValueInput" type="number" placeholder="New Value" style="width:120px;">
+    <button onclick="updateValue()">Update</button>
+
+    <input id="removeIndexInput" type="number" placeholder="Index" style="width:80px;">
+    <button onclick="removeValue()">Remove</button>
+
+    <button onclick="randomArray()">Random</button>
+</div>
+
+<div id="arrayContainer"></div>
+
+<script>
+    let arr = [];
+
+    function renderArray() {
+        const container = document.getElementById("arrayContainer");
+        container.innerHTML = "";
+
+        arr.forEach(value => {
+            let bar = document.createElement("div");
+            bar.className = "bar";
+            bar.style.height = value * 5 + "px";
+            bar.textContent = value;
+            container.appendChild(bar);
+        });
+    }
+
+    function addValue() {
+        let val = parseInt(document.getElementById("valueInput").value);
+        if (!isNaN(val)) arr.push(val);
+        renderArray();
+    }
+
+    function updateValue() {
+        let idx = parseInt(document.getElementById("updateIndexInput").value);
+        let newVal = parseInt(document.getElementById("updateValueInput").value);
+
+        if (idx >= 0 && idx < arr.length && !isNaN(newVal)) {
+            arr[idx] = newVal;
+            renderArray();
+        }
+    }
+
+    function removeValue() {
+        let idx = parseInt(document.getElementById("removeIndexInput").value);
+        if (idx >= 0 && idx < arr.length) {
+            arr.splice(idx, 1);
+            renderArray();
+        }
+    }
+
+    function randomArray() {
+        arr = [];
+        let n = Math.floor(Math.random() * 10) + 5;
+        for (let i = 0; i < n; i++) {
+            arr.push(Math.floor(Math.random() * 50) + 5);
+        }
+        renderArray();
+    }
+</script>
+
+</style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-5">
+
+<div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-xl">
+
+    <h1 class="text-3xl font-bold text-center mb-6">Stack Visualizer</h1>
+
+    <!-- Input + Buttons -->
+    <div class="flex gap-2 mb-4">
+        <input id="inputValue" type="text"
+            class="flex-1 border rounded-lg p-2"
+            placeholder="Enter value to push">
+        <button onclick="pushItem()"
+            class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+            Push
+        </button>
+    </div>
+
+    <div class="flex gap-2 mb-6 justify-center">
+        <button onclick="popItem()"
+            class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+            Pop
+        </button>
+
+        <button onclick="peekItem()"
+            class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">
+            Peek
+        </button>
+
+        <button onclick="clearStack()"
+            class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">
+            Clear
+        </button>
+    </div>
+
+    <!-- Stack Display Box -->
+    <div id="stackDisplay"
+        class="border-2 border-gray-400 bg-gray-50 rounded-lg min-h-[80px] p-4 flex flex-col-reverse gap-2">
+    </div>
+
+</div>
+
+
+<script>
+let stack = [];
+
+// ---------- PUSH ----------
+function pushItem() {
+    const input = document.getElementById("inputValue");
+    const value = input.value.trim();
+    if (value === "") return alert("Enter a value!");
+
+    stack.push(value);
+    input.value = "";
+    renderStack();
+}
+
+// ---------- POP ----------
+function popItem() {
+    if (stack.length === 0) return alert("Stack is empty!");
+
+    // Animate last item before removing
+    const stackDiv = document.getElementById("pop from the stack");
+    const lastItem = stackDiv.firstElementChild;
+
+    if (lastItem) {
+        lastItem.classList.add("fade-out");
+        setTimeout(() => {
+            stack.pop();
+            renderStack();
+        }, 300);
+    }
+}
+
+// ---------- PEEK ----------
+function peekItem() {
+    if (stack.length === 0) return alert("Stack is empty!");
+
+    const stackDiv = document.getElementById("stackDisplay");
+    const topItem = stackDiv.firstElementChild;
+
+    topItem.classList.add("highlight");
+
+    // Remove highlight after 1 second
+    setTimeout(() => {
+        topItem.classList.remove("highlight");
+    }, 1000);
+}
+
+// ---------- CLEAR ----------
+function clearStack() {
+    if (stack.length === 0) return;
+
+    const items = document.querySelectorAll("#stackDisplay .stack-item");
+    items.forEach((item, index) => {
+        setTimeout(() => item.classList.add("fade-out"), index * 80);
+    });
+
+    setTimeout(() => {
+        stack = [];
+        renderStack();
+    }, items.length * 80 + 90);
+}
+
+// ---------- RENDER STACK ----------
+function renderStack() {
+    const stackDiv = document.getElementById("stackDisplay");
+    stackDiv.innerHTML = "";
+
+    stack.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "stack-item bg-blue-200 border border-blue-400 text-center p-2 rounded-lg";
+        div.textContent = item;
+        stackDiv.prepend(div);
+    });
+}
+</script>
+
+
